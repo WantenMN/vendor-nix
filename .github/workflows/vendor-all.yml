@@ -150,6 +150,21 @@ jobs:
           FORCE: ${{ github.event.inputs.force || 'false' }}
         run: bash scripts/vendor-w-flow.sh
 
+  opencode_dev:
+    name: opencode-dev
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { show-progress: false, fetch-depth: 1 }
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - name: Vendor OpenCode Dev
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: bash scripts/vendor-opencode-dev.sh
+
   summary:
     name: Summary
     needs:
@@ -159,6 +174,7 @@ jobs:
       - vscode_insiders
       - platform_tools
       - w_flow
+      - opencode_dev
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -171,7 +187,8 @@ jobs:
             "todoist: ${{ needs.todoist.result }}" \
             "vscode-insiders: ${{ needs.vscode_insiders.result }}" \
             "platform-tools: ${{ needs.platform_tools.result }}" \
-            "w-flow: ${{ needs.w_flow.result }}"; do
+            "w-flow: ${{ needs.w_flow.result }}" \
+            "opencode-dev: ${{ needs.opencode_dev.result }}"; do
             echo "$entry"
             case "$entry" in
               *"failure"*|*"cancelled"*) status=1 ;;
