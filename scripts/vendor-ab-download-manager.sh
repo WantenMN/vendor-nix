@@ -4,9 +4,8 @@
 
 target=dist/nix/ab-download-manager.nix
 metadata="$RUNNER_TEMP/ab-download-manager-release.json"
-api=https://api.github.com/repos/amir1376/ab-download-manager/releases/latest
 
-curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o "$metadata" "$api"
+gh api repos/amir1376/ab-download-manager/releases/latest >"$metadata"
 readarray -t values < <(python3 - "$metadata" <<'PY'
 import json, sys
 
@@ -47,8 +46,10 @@ grep -nE 'version = |url = |hash = ' "$target"
 out=$(build_package "$target")
 log "built: $out"
 test -x "$out/bin/ab-download-manager"
-test -f "$out/share/applications/ab-download-manager.desktop"
+test -x "$out/bin/ab-download-manager-cli"
+test -f "$out/share/applications/com.abdownloadmanager.desktop"
 test -f "$out/share/pixmaps/ab-download-manager.png"
+"$out/bin/ab-download-manager-cli" gui run --help | grep -q -- '--background'
 
 publish_asset "$target"
 log "published: $target"

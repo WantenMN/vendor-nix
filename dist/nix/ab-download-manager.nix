@@ -70,6 +70,7 @@ stdenv.mkDerivation rec {
 
     mkdir -p $out/bin
     ln -s $out/opt/${pname}/bin/ABDownloadManager $out/bin/${pname}
+    ln -s $out/opt/${pname}/bin/ABDownloadManagerCli $out/bin/${pname}-cli
 
     mkdir -p $out/share/pixmaps
     cp $out/opt/${pname}/lib/ABDownloadManager.png $out/share/pixmaps/${pname}.png
@@ -94,6 +95,8 @@ stdenv.mkDerivation rec {
 
   postFixup = ''
     wrapProgram $out/bin/${pname} \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
+    wrapProgram $out/bin/${pname}-cli \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
   '';
 
