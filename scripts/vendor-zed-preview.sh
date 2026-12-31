@@ -33,7 +33,7 @@ hash=$(nix hash file --sri "$tmp_tar")
 log "hash: $hash"
 sed -i -E \
   -e "s|version = \"[^\"]*\";|version = \"${version}\";|" \
-  -e "s|zed.dev/api/releases/preview/[^/]*/zed-linux-x86_64.tar.gz|${url}|" \
+  -e "s|https://zed.dev/api/releases/preview/[^/]*/zed-linux-x86_64.tar.gz|${url}|" \
   "$target"
 replace_hashes "$target" "$hash"
 grep -nE 'version = |url = |hash = ' "$target"
