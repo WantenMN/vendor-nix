@@ -18,6 +18,7 @@ under its own fixed filename.
 | `platform-tools.nix` | [Google repository2-3.xml](https://dl.google.com/android/repository/repository2-3.xml) | stable channel revision | [`dist/nix/platform-tools.nix`](dist/nix/platform-tools.nix) |
 | `w-flow-vscode.nix` | [WantenMN/w-flow](https://github.com/WantenMN/w-flow) | GitHub releases | [`dist/nix/w-flow-vscode.nix`](dist/nix/w-flow-vscode.nix) |
 | `opencode-dev.nix` | [anomalyco/opencode](https://github.com/anomalyco/opencode) | official dev update API (Linux x64 AppImage) | [`dist/nix/opencode-dev.nix`](dist/nix/opencode-dev.nix) |
+| `ab-download-manager.nix` | [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager) | GitHub latest release (Linux x64 tarball) | [`dist/nix/ab-download-manager.nix`](dist/nix/ab-download-manager.nix) |
 
 ## Layout
 
