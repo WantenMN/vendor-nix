@@ -20,10 +20,20 @@ asset_exists() {
 # An asset is only skipped when the template matches AND the rolling pointer
 # actually exists; a fresh repo must publish on its first run.
 is_up_to_date() {
-  local target=$1 version=$2
+  local target=$1 version=$2 asset download_dir
   [ "$(current_version "$target")" = "$version" ] || return 1
   [ "$FORCE" != "true" ] || return 1
-  asset_exists "$target"
+  asset_exists "$target" || return 1
+
+  # A package expression can change while its upstream version stays the
+  # same. Compare it with the published pointer so normal CI republishes
+  # packaging fixes without requiring a force run.
+  asset=$(basename "$target")
+  download_dir="$RUNNER_TEMP/published-pointer-${asset}"
+  mkdir -p "$download_dir"
+  gh release download "$ROLL_TAG" --repo "$GITHUB_REPOSITORY" \
+    --pattern "$asset" --dir "$download_dir" --clobber >/dev/null 2>&1 || return 1
+  cmp -s "$target" "$download_dir/$asset"
 }
 
 # Replace the first N `hash = "sha256-..."` assignments, in file order.

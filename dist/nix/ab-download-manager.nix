@@ -79,10 +79,11 @@ stdenv.mkDerivation rec {
 
   desktopItems = [
     (makeDesktopItem {
-      name = pname;
+      name = "com.abdownloadmanager";
       exec = pname;
       icon = pname;
       desktopName = "AB Download Manager";
+      startupWMClass = "com-abdownloadmanager-desktop-AppKt";
       categories = [
         "Network"
         "FileTransfer"

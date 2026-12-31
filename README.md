@@ -28,7 +28,8 @@ under its own fixed filename.
   final `summary` job reports per-package results without affecting publishing.
 - `scripts/vendor-<package>.sh` — resolve, download, hash, rewrite the
   template, verify with `nix build`, upload. Shared helpers live in
-  `scripts/lib.sh`.
+  `scripts/lib.sh`; jobs compare the template to the published pointer so
+  packaging fixes are published even when the upstream version is unchanged.
 - `dist/nix/<pointer>.nix` — templates whose `version`/`hash` (and for VSCode,
   `rev`/`url`/`name`) fields CI rewrites in place.
 
