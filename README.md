@@ -19,6 +19,7 @@ under its own fixed filename.
 | `w-flow-vscode.nix` | [WantenMN/w-flow](https://github.com/WantenMN/w-flow) | GitHub releases | [`dist/nix/w-flow-vscode.nix`](dist/nix/w-flow-vscode.nix) |
 | `opencode-dev.nix` | [anomalyco/opencode](https://github.com/anomalyco/opencode) | official dev update API (Linux x64 AppImage) | [`dist/nix/opencode-dev.nix`](dist/nix/opencode-dev.nix) |
 | `ab-download-manager.nix` | [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager) | GitHub latest release (Linux x64 tarball) | [`dist/nix/ab-download-manager.nix`](dist/nix/ab-download-manager.nix) |
+| `zed-preview.nix` | [zed.dev/releases/preview](https://zed.dev/releases/preview) | latest preview release (Linux x64 tarball) | [`dist/nix/zed-preview.nix`](dist/nix/zed-preview.nix) |
 
 ## Layout
 

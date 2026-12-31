@@ -180,6 +180,21 @@ jobs:
           FORCE: ${{ github.event.inputs.force || 'false' }}
         run: bash scripts/vendor-ab-download-manager.sh
 
+  zed_preview:
+    name: zed-preview
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { show-progress: false, fetch-depth: 1 }
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - name: Vendor Zed Preview
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: bash scripts/vendor-zed-preview.sh
+
   summary:
     name: Summary
     needs:
@@ -191,6 +206,7 @@ jobs:
       - w_flow
       - opencode_dev
       - ab_download_manager
+      - zed_preview
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -205,7 +221,8 @@ jobs:
             "platform-tools: ${{ needs.platform_tools.result }}" \
             "w-flow: ${{ needs.w_flow.result }}" \
             "opencode-dev: ${{ needs.opencode_dev.result }}" \
-            "ab-download-manager: ${{ needs.ab_download_manager.result }}"; do
+            "ab-download-manager: ${{ needs.ab_download_manager.result }}" \
+            "zed-preview: ${{ needs.zed_preview.result }}"; do
             echo "$entry"
             case "$entry" in
               *"failure"*|*"cancelled"*) status=1 ;;
