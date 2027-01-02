@@ -60,51 +60,6 @@ jobs:
             --notes "Fixed-name vendored derivations (upstream builds, no fork). dotfiles consumes them via pkgs/update-fork-tarballs.sh." \
             --target main
 
-  magpie:
-    name: magpie
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { show-progress: false, fetch-depth: 1 }
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
-      - name: Vendor magpie
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE: ${{ github.event.inputs.force || 'false' }}
-        run: bash scripts/vendor-magpie.sh
-
-  orca:
-    name: orca
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { show-progress: false, fetch-depth: 1 }
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
-      - name: Vendor orca
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE: ${{ github.event.inputs.force || 'false' }}
-        run: bash scripts/vendor-orca.sh
-
-  todoist:
-    name: todoist
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { show-progress: false, fetch-depth: 1 }
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
-      - name: Vendor todoist
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE: ${{ github.event.inputs.force || 'false' }}
-        run: bash scripts/vendor-todoist.sh
-
   vscode_insiders:
     name: vscode-insiders
     needs: prepare
@@ -120,6 +75,21 @@ jobs:
           FORCE: ${{ github.event.inputs.force || 'false' }}
         run: bash scripts/vendor-vscode-insiders.sh
 
+  neovim_nightly:
+    name: neovim-nightly
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { show-progress: false, fetch-depth: 1 }
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - name: Vendor Neovim nightly
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: bash scripts/vendor-neovim-nightly.sh
+
   platform_tools:
     name: platform-tools
     needs: prepare
@@ -134,21 +104,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE: ${{ github.event.inputs.force || 'false' }}
         run: bash scripts/vendor-platform-tools.sh
-
-  w_flow:
-    name: w-flow
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { show-progress: false, fetch-depth: 1 }
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
-      - name: Vendor w-flow
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE: ${{ github.event.inputs.force || 'false' }}
-        run: bash scripts/vendor-w-flow.sh
 
   opencode_dev:
     name: opencode-dev
@@ -198,12 +153,9 @@ jobs:
   summary:
     name: Summary
     needs:
-      - magpie
-      - orca
-      - todoist
+      - neovim_nightly
       - vscode_insiders
       - platform_tools
-      - w_flow
       - opencode_dev
       - ab_download_manager
       - zed_preview
@@ -214,12 +166,9 @@ jobs:
         run: |
           status=0
           for entry in \
-            "magpie: ${{ needs.magpie.result }}" \
-            "orca: ${{ needs.orca.result }}" \
-            "todoist: ${{ needs.todoist.result }}" \
+            "neovim-nightly: ${{ needs.neovim_nightly.result }}" \
             "vscode-insiders: ${{ needs.vscode_insiders.result }}" \
             "platform-tools: ${{ needs.platform_tools.result }}" \
-            "w-flow: ${{ needs.w_flow.result }}" \
             "opencode-dev: ${{ needs.opencode_dev.result }}" \
             "ab-download-manager: ${{ needs.ab_download_manager.result }}" \
             "zed-preview: ${{ needs.zed_preview.result }}"; do

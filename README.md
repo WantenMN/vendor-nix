@@ -11,12 +11,9 @@ under its own fixed filename.
 
 | Package | Upstream | Version source | Template |
 |---|---|---|---|
-| `magpie.nix` | [yetone/magpie](https://github.com/yetone/magpie) | GitHub releases | [`dist/nix/magpie.nix`](dist/nix/magpie.nix) |
-| `orca.nix` | [stablyai/orca](https://github.com/stablyai/orca) | GitHub releases (semver) | [`dist/nix/orca.nix`](dist/nix/orca.nix) |
-| `todoist.nix` | [todoist.com/downloads/linux](https://www.todoist.com/downloads/linux) | download-page redirect | [`dist/nix/todoist.nix`](dist/nix/todoist.nix) |
+| `neovim-nightly.nix` | [neovim/neovim](https://github.com/neovim/neovim) | nightly release page commit | [`dist/nix/neovim-nightly.nix`](dist/nix/neovim-nightly.nix) |
 | `vscode-insiders.nix` | Microsoft update API | redirect + `code.visualstudio.com/sha` | [`dist/nix/vscode-insiders.nix`](dist/nix/vscode-insiders.nix) |
 | `platform-tools.nix` | [Google repository2-3.xml](https://dl.google.com/android/repository/repository2-3.xml) | stable channel revision | [`dist/nix/platform-tools.nix`](dist/nix/platform-tools.nix) |
-| `w-flow-vscode.nix` | [WantenMN/w-flow](https://github.com/WantenMN/w-flow) | GitHub releases | [`dist/nix/w-flow-vscode.nix`](dist/nix/w-flow-vscode.nix) |
 | `opencode-dev.nix` | [anomalyco/opencode](https://github.com/anomalyco/opencode) | official dev update API (Linux x64 AppImage) | [`dist/nix/opencode-dev.nix`](dist/nix/opencode-dev.nix) |
 | `ab-download-manager.nix` | [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager) | GitHub latest release (Linux x64 tarball) | [`dist/nix/ab-download-manager.nix`](dist/nix/ab-download-manager.nix) |
 | `zed-preview.nix` | [zed.dev/releases/preview](https://zed.dev/releases/preview) | latest preview release (Linux x64 tarball) | [`dist/nix/zed-preview.nix`](dist/nix/zed-preview.nix) |
@@ -42,5 +39,5 @@ gh workflow run vendor-all.yml -R WantenMN/vendor-nix
 gh workflow run vendor-all.yml -R WantenMN/vendor-nix -f force=true
 ```
 
-`orca`, `todoist` and `vscode-insiders` ship proprietary binaries and are
+`vscode-insiders` ships proprietary binaries and is
 marked `unfree`; consumers need `nixpkgs.config.allowUnfree` or an allowlist.
