@@ -49,6 +49,7 @@ test -x "$out/bin/ab-download-manager"
 test -x "$out/bin/ab-download-manager-cli"
 test -f "$out/share/applications/com.abdownloadmanager.desktop"
 test -f "$out/share/pixmaps/ab-download-manager.png"
+test -f "$out/share/icons/hicolor/512x512/apps/ab-download-manager.png"
 "$out/bin/ab-download-manager-cli" gui run --help | grep -q -- '--background'
 
 publish_asset "$target"

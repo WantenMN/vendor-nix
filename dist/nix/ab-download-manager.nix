@@ -74,6 +74,9 @@ stdenv.mkDerivation rec {
 
     mkdir -p $out/share/pixmaps
     cp $out/opt/${pname}/lib/ABDownloadManager.png $out/share/pixmaps/${pname}.png
+    mkdir -p $out/share/icons/hicolor/512x512/apps
+    cp $out/opt/${pname}/lib/ABDownloadManager.png \
+      $out/share/icons/hicolor/512x512/apps/${pname}.png
 
     runHook postInstall
   '';
